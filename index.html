@@ -25,36 +25,6 @@
   </head>
   <body class="home-page sale-page">
     <div class="site-shell">
-      <header class="site-header">
-        <a class="brand" href="https://prshv.com" rel="noopener" aria-label="Parshva Gala">prshv</a>
-
-        <nav class="desktop-nav" aria-label="Primary navigation">
-          <a class="is-active" href="#top">Sale</a>
-          <a href="mailto:galaparshva0@gmail.com">Email</a>
-          <a href="https://prshv.com" rel="noopener">Website</a>
-        </nav>
-
-        <a class="header-cta" href="mailto:galaparshva0@gmail.com">Email owner</a>
-
-        <button
-          class="menu-button"
-          type="button"
-          aria-expanded="false"
-          aria-controls="mobile-menu"
-          aria-label="Open menu"
-        >
-          <span></span>
-          <span></span>
-          <span></span>
-        </button>
-      </header>
-
-      <nav id="mobile-menu" class="mobile-nav" aria-label="Mobile navigation">
-        <a class="is-active" href="#top">Sale</a>
-        <a href="mailto:galaparshva0@gmail.com">Email owner</a>
-        <a href="https://prshv.com" rel="noopener">Personal website</a>
-      </nav>
-
       <main id="top">
         <section class="hero sale-hero" aria-labelledby="sale-title">
           <div class="hero-copy">
@@ -123,8 +93,6 @@
         const displayDomain = domain === fallbackDomain ? fallbackDomain : domain.toLowerCase();
         const title = `${displayDomain} is for sale`;
         const description = `${displayDomain} is available for purchase. Contact galaparshva0@gmail.com or visit prshv.com.`;
-        const menuButton = document.querySelector(".menu-button");
-        const mobileMenu = document.querySelector("#mobile-menu");
 
         document.querySelectorAll("[data-domain]").forEach((element) => {
           element.textContent = displayDomain;
@@ -168,13 +136,6 @@
         window.requestAnimationFrame(fitDomainText);
         document.fonts?.ready.then(fitDomainText);
         window.addEventListener("resize", fitDomainText);
-
-        menuButton?.addEventListener("click", () => {
-          const isOpen = menuButton.classList.toggle("is-open");
-          mobileMenu?.classList.toggle("is-open", isOpen);
-          menuButton.setAttribute("aria-expanded", String(isOpen));
-          menuButton.setAttribute("aria-label", isOpen ? "Close menu" : "Open menu");
-        });
       })();
     </script>
   </body>
