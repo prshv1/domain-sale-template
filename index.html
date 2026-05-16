@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Domain for sale</title>
+    <meta
+      name="description"
+      content="This domain is available for purchase. Contact galaparshva0@gmail.com or visit prshv.com."
+    >
+    <meta name="robots" content="index, follow">
+    <meta property="og:title" content="Domain for sale">
+    <meta
+      property="og:description"
+      content="Interested in this domain? Email galaparshva0@gmail.com or visit prshv.com."
+    >
+    <meta property="og:type" content="website">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Afacad:wght@400;500;600;700;800&family=Fraunces:opsz,wght@9..144,500..900&display=swap"
+      rel="stylesheet"
+    >
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body class="home-page sale-page">
+    <div class="site-shell">
+      <header class="site-header">
+        <a class="brand" href="https://prshv.com" rel="noopener" aria-label="Parshva Gala">prshv</a>
+
+        <nav class="desktop-nav" aria-label="Primary navigation">
+          <a class="is-active" href="#top">Sale</a>
+          <a href="mailto:galaparshva0@gmail.com">Email</a>
+          <a href="https://prshv.com" rel="noopener">Website</a>
+        </nav>
+
+        <a class="header-cta" href="mailto:galaparshva0@gmail.com">Email owner</a>
+
+        <button
+          class="menu-button"
+          type="button"
+          aria-expanded="false"
+          aria-controls="mobile-menu"
+          aria-label="Open menu"
+        >
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </header>
+
+      <nav id="mobile-menu" class="mobile-nav" aria-label="Mobile navigation">
+        <a class="is-active" href="#top">Sale</a>
+        <a href="mailto:galaparshva0@gmail.com">Email owner</a>
+        <a href="https://prshv.com" rel="noopener">Personal website</a>
+      </nav>
+
+      <main id="top">
+        <section class="hero sale-hero" aria-labelledby="sale-title">
+          <div class="hero-copy">
+            <p class="eyebrow">Domain available</p>
+            <h1 id="sale-title">
+              <span class="sale-domain-text" data-domain data-fit-min="18">This domain</span>
+              <span class="sale-status-text" data-fit-min="24">is for sale.</span>
+            </h1>
+            <p class="hero-text">
+              Interested in owning this domain? Reach out directly by email, or
+              visit my personal website for more ways to connect.
+            </p>
+
+            <div class="hero-actions" aria-label="Contact options">
+              <a class="button button-primary" href="mailto:galaparshva0@gmail.com">
+                Make an offer
+                <span aria-hidden="true">-&gt;</span>
+              </a>
+              <a class="button button-secondary" href="https://prshv.com" rel="noopener">
+                Visit prshv.com
+                <span aria-hidden="true">-&gt;</span>
+              </a>
+            </div>
+          </div>
+
+          <figure class="hero-image-wrap sale-card-wrap" aria-label="Domain listing details">
+            <div class="sale-card">
+              <p class="eyebrow">Current listing</p>
+              <p class="sale-card-domain sale-domain-text" data-domain data-fit-min="18">This domain</p>
+              <p>Available for acquisition. Serious inquiries can email the owner directly.</p>
+              <a class="text-button" href="mailto:galaparshva0@gmail.com">galaparshva0@gmail.com</a>
+            </div>
+            <figcaption>make an offer</figcaption>
+          </figure>
+        </section>
+      </main>
+
+      <footer class="site-footer">
+        <div>
+          <a class="brand" href="https://prshv.com" rel="noopener">prshv</a>
+          <p>Domain listing by Parshva Gala.</p>
+        </div>
+        <div>
+          <h2>Contact</h2>
+          <a href="mailto:galaparshva0@gmail.com">galaparshva0@gmail.com</a>
+        </div>
+        <div>
+          <h2>Personal website</h2>
+          <div class="footer-socials">
+            <a href="https://prshv.com" rel="noopener">prshv.com</a>
+          </div>
+        </div>
+        <a class="domain" href="#top" data-domain>This domain</a>
+      </footer>
+    </div>
+
+    <script>
+      (() => {
+        const fallbackDomain = "This domain";
+        const params = new URLSearchParams(window.location.search);
+        const previewDomain = params.get("domain");
+        const hostname = window.location.hostname.replace(/^www\./i, "");
+        const localHosts = new Set(["", "localhost", "127.0.0.1", "::1"]);
+        const isLocal = localHosts.has(hostname) || hostname.endsWith(".local");
+        const domain = (previewDomain || (isLocal ? fallbackDomain : hostname)).trim();
+        const displayDomain = domain === fallbackDomain ? fallbackDomain : domain.toLowerCase();
+        const title = `${displayDomain} is for sale`;
+        const description = `${displayDomain} is available for purchase. Contact galaparshva0@gmail.com or visit prshv.com.`;
+        const menuButton = document.querySelector(".menu-button");
+        const mobileMenu = document.querySelector("#mobile-menu");
+
+        document.querySelectorAll("[data-domain]").forEach((element) => {
+          element.textContent = displayDomain;
+        });
+
+        const fitDomainText = () => {
+          document.querySelectorAll(".sale-domain-text, .sale-status-text").forEach((element) => {
+            const parent = element.parentElement;
+            if (!parent) return;
+
+            element.style.removeProperty("font-size");
+
+            const parentStyle = window.getComputedStyle(parent);
+            const availableWidth =
+              parent.clientWidth -
+              Number.parseFloat(parentStyle.paddingLeft) -
+              Number.parseFloat(parentStyle.paddingRight) -
+              18;
+            if (availableWidth <= 0) return;
+
+            let currentSize = Number.parseFloat(window.getComputedStyle(element).fontSize);
+            const minSize = Number.parseFloat(element.dataset.fitMin || "26");
+
+            for (let attempt = 0; element.scrollWidth > availableWidth && attempt < 8; attempt += 1) {
+              if (currentSize <= minSize) break;
+
+              currentSize = Math.max(
+                minSize,
+                Math.floor((currentSize * availableWidth) / element.scrollWidth) - 1
+              );
+              element.style.fontSize = `${currentSize}px`;
+            }
+          });
+        };
+
+        document.title = title;
+        document.querySelector('meta[name="description"]')?.setAttribute("content", description);
+        document.querySelector('meta[property="og:title"]')?.setAttribute("content", title);
+        document.querySelector('meta[property="og:description"]')?.setAttribute("content", description);
+
+        window.requestAnimationFrame(fitDomainText);
+        document.fonts?.ready.then(fitDomainText);
+        window.addEventListener("resize", fitDomainText);
+
+        menuButton?.addEventListener("click", () => {
+          const isOpen = menuButton.classList.toggle("is-open");
+          mobileMenu?.classList.toggle("is-open", isOpen);
+          menuButton.setAttribute("aria-expanded", String(isOpen));
+          menuButton.setAttribute("aria-label", isOpen ? "Close menu" : "Open menu");
+        });
+      })();
+    </script>
+  </body>
+</html>
